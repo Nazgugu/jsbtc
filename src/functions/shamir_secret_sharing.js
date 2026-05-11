@@ -135,6 +135,16 @@ module.exports = function (S) {
                 } while (q.includes(w));
                 q.push(w);
             }
+            if ((threshold > 1) && (q[threshold - 1] === 0)) {
+                do {
+                    if (ePointer >= e.length) {
+                        ePointer = 0;
+                        e = S.generateEntropy({hex:false});
+                    }
+                    w = e[ePointer++];
+                } while ((w === 0) || q.includes(w));
+                q[threshold - 1] = w;
+            }
 
             for (let i of sharesIndexes)
                 shares[i] = BC([shares[i], BF([S.__shamirFn(i, q)])]);
