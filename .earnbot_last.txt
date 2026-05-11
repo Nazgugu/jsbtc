@@ -1,0 +1,19 @@
+Implemented on branch `earnbot/sec-bitaps-com-jsbtc-45` and committed:
+
+- Commit: `fb6fc55`
+- Files changed:
+  - [src/functions/shamir_secret_sharing.js](/Users/zheliu/Documents/Codex/2026-05-11/now-go-out-and-make-at-2/data/work/bitaps-com__jsbtc/src/functions/shamir_secret_sharing.js)
+
+What changed:
+- In `S.__split_secret`, after building polynomial coefficients `q`, added a guard to ensure the leading coefficient `q[threshold - 1]` is non-zero.
+- If the highest-degree term is `0`, it is regenerated from the same entropy source until it is non-zero and not already present in `q` (preserving the file’s existing uniqueness behavior).
+
+Why this fixes the issue:
+- Prevents the polynomial degree from dropping below `threshold - 1`, which would otherwise allow fewer than `threshold` shares to reconstruct a secret byte and enables the degree-drop attack described.
+
+Security impact (one line):
+- [High] Fixes a threshold-bypass condition in Shamir share generation by enforcing full polynomial degree, preventing recovery with fewer than `threshold` shares.
+
+Verification run:
+- `npm test`
+- Result: failed in this environment because `mocha` is not installed (`sh: mocha: command not found`), so runtime test execution was not feasible without installing dependencies.

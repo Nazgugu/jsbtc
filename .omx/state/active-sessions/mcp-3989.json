@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "repoRoot": "/Users/zheliu/Documents/Codex/2026-05-11/now-go-out-and-make-at-2/data/work/bitaps-com__jsbtc",
+  "branch": "earnbot/sec-bitaps-com-jsbtc-45",
+  "taskName": "Session start: mcp-connect",
+  "latestTaskPreview": "Session start: mcp-connect",
+  "agentName": "unknown",
+  "cliName": "unknown",
+  "worktreePath": "/Users/zheliu/Documents/Codex/2026-05-11/now-go-out-and-make-at-2/data/work/bitaps-com__jsbtc",
+  "taskMode": "",
+  "openspecTier": "",
+  "taskRoutingReason": "colony hook cwd binding",
+  "startedAt": "2026-05-11T17:43:42.126Z",
+  "lastHeartbeatAt": "2026-05-11T17:43:42.126Z",
+  "state": "working",
+  "sessionKey": "mcp-3989"
+}
